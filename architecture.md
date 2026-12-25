@@ -110,6 +110,7 @@ erDiagram
 | `PATCH/DELETE /api/admin/banners/{banner_id}/` | Изменение, показ, скрытие и удаление баннера |
 | `GET /api/admin/users/` | Список пользователей |
 | `PATCH /api/admin/users/{user_id}/` | Блокировка и разблокировка пользователя |
+| `POST /api/admin/users/{user_id}/make-admin/` | Выдача прав администратора активному пользователю |
 | `GET /api/admin/builds/` | Список сборок всех пользователей |
 | `DELETE /api/admin/builds/{build_id}/` | Удаление сборки администратором |
 | `PATCH /api/admin/categories/{slug}/` | Изменение названия и порядка категории |
