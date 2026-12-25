@@ -7,11 +7,7 @@ import shutil
 import subprocess
 
 
-REPOSITORIES = {
-    "frontend": "pc-architect-frontend",
-    "backend": "pc-architect-backend",
-    "documentation": "pc-architect-docs",
-}
+REPOSITORIES = ("pc-architect-frontend", "pc-architect-backend", "pc-architect-docs")
 
 
 def main(argv=None):
@@ -32,11 +28,11 @@ def main(argv=None):
     if git is None:
         parser.error("Не найден Git. Установите Git и повторите запуск.")
     destination.mkdir(parents=True, exist_ok=True)
-    for folder, repository in REPOSITORIES.items():
+    for repository in REPOSITORIES:
         url = f"https://github.com/{args.user}/{repository}.git"
-        subprocess.run([git, "clone", "--", url, str(destination / folder)], check=True)
+        subprocess.run([git, "clone", "--", url, str(destination / repository)], check=True)
     print(f"Готово: {destination}")
-    print("Настройка и запуск: backend/README.md")
+    print("Настройка и запуск: pc-architect-backend/README.md")
 
 
 if __name__ == "__main__":
